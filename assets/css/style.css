@@ -1,0 +1,1659 @@
+@charset "utf-8";
+/* ==========================================================================
+   KEREN — Ephemerae Deliciae
+   base stylesheet
+   --------------------------------------------------------------------------
+   1.  reset
+   2.  tokens
+   3.  base typography
+   4.  layout primitives
+   5.  atmosphere（背景の揺らぎ）
+   6.  image placeholder
+   7.  header / nav
+   8.  hero
+   9.  section parts
+   10. collection
+   11. model page
+   12. contact / faq
+   13. footer
+   14. reveal
+   ========================================================================== */
+
+
+/* 1. reset
+   ====================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body,
+h1, h2, h3, h4, h5, h6,
+p, figure, blockquote, dl, dd, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol { list-style: none; }
+
+img, svg, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button { cursor: pointer; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+
+/* 2. tokens
+   ====================================================================== */
+:root {
+  /* --- colour ------------------------------------------------------
+     銀灰を混ぜた硬質な白。青は光の名残程度に残す。 */
+  --paper:      #f6f7f8;
+  --paper-2:    #edf0f2;
+  --mist:       #e1e6e9;
+  --mist-2:     #ced6da;
+
+  --ink:        #1b2125;   /* 黒ではなく、冷たい濃灰 */
+  --ink-2:      #4a545a;
+  --ink-3:      #8b959a;
+  --ink-4:      #b3bbbf;
+
+  --silver:     #9aa5ab;
+  --blue:       #74858f;
+
+  --line:       rgba(28, 34, 38, .13);
+  --line-soft:  rgba(28, 34, 38, .065);
+
+  /* すりガラスの青灰。ヒーローと各ページの帯で共有する */
+  --glass-1:    rgba(44, 63, 80, .46);
+  --glass-2:    rgba(36, 54, 71, .54);
+  --glass-3:    rgba(29, 44, 60, .64);
+
+  /* --- type --------------------------------------------------------- */
+  --font:    "Jost", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-en: "Jost", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+
+  /* --- metrics ------------------------------------------------------ */
+  --gutter: clamp(20px, 5vw, 64px);
+  --maxw:   1160px;
+  --sec:    clamp(88px, 13vw, 180px);
+  --header-h: 76px;
+
+  /* --- motion ------------------------------------------------------- */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: 62px; }
+}
+
+
+/* 3. base typography
+   ====================================================================== */
+body {
+  font-family: var(--font);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 2.15;
+  letter-spacing: .07em;
+  color: var(--ink);
+  background: var(--paper);
+  font-feature-settings: "palt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body[data-lang="en"] {
+  letter-spacing: .03em;
+  line-height: 1.95;
+}
+
+::selection {
+  background: var(--mist-2);
+  color: var(--ink);
+}
+
+/* 見出し ------------------------------------------------------------- */
+.t-label {
+  font-family: var(--font-en);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .36em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.t-h1 {
+  font-size: clamp(26px, 4.4vw, 46px);
+  font-weight: 200;
+  letter-spacing: .17em;
+  line-height: 1.55;
+}
+
+.t-h2 {
+  font-size: clamp(20px, 2.7vw, 31px);
+  font-weight: 200;
+  letter-spacing: .16em;
+  line-height: 1.85;
+}
+
+.t-h3 {
+  font-size: clamp(16.5px, 2vw, 21px);
+  font-weight: 300;
+  letter-spacing: .14em;
+  line-height: 1.9;
+}
+
+.t-body {
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  font-weight: 300;
+  line-height: 2.35;
+  color: var(--ink-2);
+}
+
+.t-body + .t-body { margin-top: 1.6em; }
+
+.t-lead {
+  font-size: clamp(15px, 1.6vw, 19px);
+  font-weight: 200;
+  line-height: 2.4;
+  letter-spacing: .13em;
+  color: var(--ink);
+}
+
+.t-small {
+  font-size: 12px;
+  line-height: 2;
+  letter-spacing: .09em;
+  color: var(--ink-3);
+}
+
+.t-center { text-align: center; }
+
+/* 罫 ----------------------------------------------------------------- */
+.rule {
+  width: 1px;
+  height: clamp(48px, 8vw, 104px);
+  margin-inline: auto;
+  background: linear-gradient(180deg, transparent, var(--ink-4));
+}
+
+.rule--h {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+}
+
+/* リンク ------------------------------------------------------------- */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 6px;
+  position: relative;
+}
+
+.link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .7s var(--ease);
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.link .arw {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+  transition: transform .5s var(--ease);
+}
+
+.link .arw::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.link:hover .arw { transform: translateX(6px); }
+
+
+/* 4. layout primitives
+   ====================================================================== */
+.wrap {
+  width: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+}
+
+.wrap--narrow { --maxw: 700px; }
+.wrap--mid    { --maxw: 920px; }
+.wrap--wide   { --maxw: 1440px; }
+
+/* 画面の端まで届かせる帯 */
+.bleed { width: 100%; }
+
+.sec { padding-block: var(--sec); }
+.sec--tight { padding-block: clamp(56px, 8vw, 112px); }
+.sec--flush { padding-block: 0; }
+
+
+/* 5. atmosphere
+   --------------------------------------------------------------------
+   固定の地。ごく淡い光がにじむだけで、動きはない。
+   ====================================================================== */
+.atmos {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(130% 85% at 14% -12%, rgba(214, 224, 230, .55), transparent 60%),
+    radial-gradient(95%  75% at 97%  6%,  rgba(222, 230, 235, .55), transparent 58%),
+    radial-gradient(120% 95% at 50% 112%, rgba(206, 218, 225, .48), transparent 64%),
+    var(--paper);
+}
+
+/* 縦に走る、ごく淡い光の帯 */
+.atmos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg,
+      transparent 18%,
+      rgba(255, 255, 255, .40) 30%,
+      transparent 42%,
+      transparent 62%,
+      rgba(255, 255, 255, .30) 72%,
+      transparent 84%);
+}
+
+/* わずかな粒子。面が平坦になりすぎないように */
+.atmos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+
+/* 6. image placeholder
+   --------------------------------------------------------------------
+   写真が未設置のあいだは、保存先のパスが枠の中央に出る。
+   指定のパスにファイルを置けば、そのまま写真に切り替わる。
+   ====================================================================== */
+.ph {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(152deg, var(--mist) 0%, var(--paper-2) 48%, var(--mist-2) 100%);
+  aspect-ratio: var(--ratio, 3 / 2);
+}
+
+.ph > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, center);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+
+.ph > img.is-loaded { opacity: 1; }
+
+.ph__label {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: clamp(9px, .78vw, 11px);
+  font-weight: 400;
+  letter-spacing: .06em;
+  line-height: 1.7;
+  color: var(--ink-3);
+  word-break: break-all;
+}
+
+.ph__label b {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.ph__label span {
+  display: block;
+  font-size: .88em;
+  color: var(--ink-4);
+  letter-spacing: .12em;
+}
+
+.ph__label::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--ink-4);
+  margin-bottom: 4px;
+}
+
+/* 比率 */
+.ph--32x9   { --ratio: 32 / 9; }
+.ph--21x9   { --ratio: 21 / 9; }
+.ph--16x9   { --ratio: 16 / 9; }
+.ph--3x2    { --ratio: 3 / 2; }
+.ph--1x1    { --ratio: 1 / 1; }
+.ph--4x5    { --ratio: 4 / 5; }
+.ph--3x4    { --ratio: 3 / 4; }
+.ph--fill   { --ratio: auto; height: 100%; }
+
+@media (max-width: 767px) {
+  .ph--32x9 { --ratio: 16 / 11; }
+  .ph--21x9 { --ratio: 16 / 10; }
+}
+
+
+/* 7. header / nav
+   ====================================================================== */
+.hdr {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-h);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  transition: border-color .6s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.hdr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(16px) saturate(1.05);
+  -webkit-backdrop-filter: blur(16px) saturate(1.05);
+  background: rgba(246, 247, 248, .74);
+  opacity: 0;
+  transition: opacity .6s var(--ease);
+}
+
+.hdr.is-solid::before { opacity: 1; }
+.hdr.is-solid { border-bottom-color: var(--line-soft); }
+
+.hdr__inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - var(--gutter) * 2, 1560px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ブランド表記 — KEREN の下に Ephemerae Deliciae */
+.hdr__brand {
+  position: relative;
+  z-index: 120;   /* メニューを開いてもブランド名は残す */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* 左そろえなので text-indent は入れない。
+   入れると KEREN と Ephemerae Deliciae の左端がずれる。 */
+.hdr__brand b {
+  font-family: var(--font-en);
+  font-size: clamp(13px, 1.3vw, 15px);
+  font-weight: 300;
+  letter-spacing: .46em;
+  white-space: nowrap;
+  transition: color .5s var(--ease);
+}
+
+/* 字間は main.js が KEREN と同じ幅になるよう合わせる */
+.hdr__brand i {
+  font-family: var(--font-en);
+  font-size: clamp(6.5px, .68vw, 8px);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: .2em;
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition: color .5s var(--ease);
+}
+
+.hdr__nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 44px);
+}
+
+.hdr__nav a {
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  position: relative;
+  padding-block: 4px;
+  transition: color .5s var(--ease);
+}
+
+.hdr__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .6s var(--ease);
+}
+
+.hdr__nav a:hover { color: var(--ink); }
+
+.hdr__nav a:hover::after,
+.hdr__nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.hdr__nav a[aria-current="page"] { color: var(--ink); }
+
+/* 言語切替 */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+
+.lang button {
+  color: var(--ink-4);
+  letter-spacing: .18em;
+  transition: color .5s var(--ease);
+  padding: 4px 2px;
+}
+
+.lang button:hover { color: var(--ink-2); }
+.lang button.is-on { color: var(--ink); }
+
+.lang i {
+  width: 1px;
+  height: 10px;
+  background: var(--line);
+  font-style: normal;
+  transition: background .5s var(--ease);
+}
+
+/* ハンバーガー */
+.burger {
+  display: none;
+  width: 30px;
+  height: 30px;
+  position: relative;
+  z-index: 120;
+}
+
+.burger span {
+  position: absolute;
+  left: 4px;
+  width: 22px;
+  height: 1px;
+  background: var(--ink);
+  transition: transform .5s var(--ease), background .5s var(--ease);
+}
+
+.burger span:nth-child(1) { top: 11px; }
+.burger span:nth-child(2) { top: 18px; }
+
+body.is-menu .burger span:nth-child(1) { transform: translateY(3.5px) rotate(19deg); }
+body.is-menu .burger span:nth-child(2) { transform: translateY(-3.5px) rotate(-19deg); }
+
+.hdr__side {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+}
+
+.lang--menu { display: none; }
+
+/* --- ヒーローに重なっているあいだは白抜き ------------------------- */
+.hdr.over-hero:not(.is-solid) .hdr__brand b { color: #fff; }
+.hdr.over-hero:not(.is-solid) .hdr__brand i { color: rgba(255, 255, 255, .72); }
+
+/* ヒーローの上では、ブランド名もにじませる */
+.hdr.over-hero:not(.is-solid) .hdr__brand b,
+.hdr.over-hero:not(.is-solid) .hdr__brand i {
+  text-shadow:
+    0 0 16px rgba(255, 255, 255, .52),
+    0 0 38px rgba(255, 255, 255, .28);
+}
+.hdr.over-hero:not(.is-solid) .hdr__nav a { color: rgba(255, 255, 255, .8); }
+.hdr.over-hero:not(.is-solid) .hdr__nav a:hover,
+.hdr.over-hero:not(.is-solid) .hdr__nav a[aria-current="page"] { color: #fff; }
+.hdr.over-hero:not(.is-solid) .lang button { color: rgba(255, 255, 255, .5); }
+.hdr.over-hero:not(.is-solid) .lang button.is-on { color: #fff; }
+.hdr.over-hero:not(.is-solid) .lang i { background: rgba(255, 255, 255, .34); }
+.hdr.over-hero:not(.is-solid) .burger span { background: #fff; }
+
+/* メニューを開いているあいだは、明るい面の上なので濃灰に戻す */
+body.is-menu .hdr .hdr__brand b,
+body.is-menu .hdr .hdr__nav a:hover,
+body.is-menu .hdr .hdr__nav a[aria-current="page"] { color: var(--ink); }
+body.is-menu .hdr .hdr__brand i { color: var(--ink-3); }
+body.is-menu .hdr .hdr__nav a { color: var(--ink-2); }
+body.is-menu .hdr .burger span { background: var(--ink); }
+body.is-menu .hdr .lang button { color: var(--ink-4); }
+body.is-menu .hdr .lang button.is-on { color: var(--ink); }
+body.is-menu .hdr .lang i { background: var(--line); }
+
+@media (max-width: 900px) {
+  .burger { display: block; }
+
+  .hdr__nav {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(244, 246, 248, .94);
+    backdrop-filter: blur(24px) saturate(1.05);
+    -webkit-backdrop-filter: blur(24px) saturate(1.05);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s var(--ease), visibility .6s var(--ease);
+  }
+
+  body.is-menu .hdr__nav {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .hdr__nav ul {
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .hdr__nav a { font-size: 13px; letter-spacing: .3em; }
+
+  .hdr__side .lang { display: none; }
+
+  .lang--menu {
+    display: flex;
+    margin-top: 12px;
+    font-size: 11px;
+  }
+}
+
+
+/* 8. hero
+   ====================================================================== */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* ヒーローだけガラスを薄くして、下の写真を見せる。
+     各ページの帯（.gband）は :root の濃いままにしておく。
+     写真を入れたあと、文字が読みにくければこの3つを濃くする。 */
+  --glass-1: rgba(44, 63, 80, .30);
+  --glass-2: rgba(36, 54, 71, .36);
+  --glass-3: rgba(29, 44, 60, .48);
+
+  /* 写真のぼかし具合。上げるほど霞み、下げるほど写真が見える。 */
+  --hero-blur: 9px;
+}
+
+.hero__marquee {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--mist-2);
+}
+
+.hero__track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+  /* main.js が中身を3セットに複製する。
+     真ん中の1セット分だけを動かすので、track の端は画面に出てこない。
+     時間を長くするほどゆっくり流れる。 */
+  animation: drift 125s linear infinite;
+}
+
+/* 写真は縦横比のまま置く。高さを画面に合わせ、幅はその比率で決まる。
+   切り取りも引き伸ばしもしないので、撮った構図がそのまま出る。
+   横長の写真ほど、1枚が画面を広く占める。 */
+.hero__slide {
+  --feather: clamp(40px, 7vw, 130px);   /* 端をにじませる幅 */
+  --gap:     clamp(40px, 6vw, 120px);   /* 写真と写真のあいだ */
+  flex: 0 0 auto;
+  height: 100%;
+  width: auto;
+  margin-left: var(--gap);
+}
+
+.hero__slide .ph {
+  height: 100%;
+  width: auto;
+  aspect-ratio: auto;
+  /* 左右の端をにじませて、写真が地に溶けるようにする */
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent 0, #000 var(--feather),
+    #000 calc(100% - var(--feather)), transparent 100%);
+  mask-image: linear-gradient(90deg,
+    transparent 0, #000 var(--feather),
+    #000 calc(100% - var(--feather)), transparent 100%);
+}
+
+/* 写真が未設置のあいだの仮の幅 */
+.hero__slide .ph.is-empty { width: min(88vw, 1480px); }
+
+@media (max-width: 767px) {
+  .hero__track { animation-duration: 85s; }
+}
+
+@keyframes drift {
+  from { transform: translate3d(-33.3333%, 0, 0); }
+  to   { transform: translate3d(-66.6666%, 0, 0); }
+}
+
+/* ぼかしは写真そのものに焼き込む。
+   動いているものを毎フレームぼかす backdrop-filter を使わないので、
+   ちらつかず、負荷も軽い。少し拡大して、ぼけた縁を枠の外へ逃がす。 */
+.hero__slide .ph > img,
+.gband__bg .ph > img {
+  filter: blur(22px) brightness(.92) saturate(.94);
+  transform: scale(1.14);
+}
+
+/* ヒーローは弱めのぼかしにして、何が写っているか分かるようにする。
+   img は絶対配置をやめ、写真そのものの縦横比で幅が決まるようにする。
+   scale はぼけた縁を枠の外へ逃がすための最小限（約2%）で、
+   構図が変わるほどの拡大はしていない。 */
+.hero__slide .ph > img {
+  position: static;
+  inset: auto;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  filter: blur(var(--hero-blur)) brightness(.94) saturate(.98);
+  transform: scale(1.04);
+}
+
+/* すりガラス。青灰に落として、上の文字を白抜きにする */
+.hero__glass,
+.gband__glass {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg,
+      var(--glass-1) 0%,
+      var(--glass-2) 50%,
+      var(--glass-3) 100%);
+}
+
+.hero__glass::after,
+.gband__glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(66% 54% at 50% 46%, rgba(226, 236, 242, .15), transparent 72%);
+}
+
+/* ガラスを薄くしたぶん、文字の後ろだけ静かに落として白抜きを守る */
+.hero__glass::after {
+  background: radial-gradient(58% 46% at 50% 45%, rgba(16, 27, 38, .30), transparent 76%);
+}
+
+.hero__body {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-inline: var(--gutter);
+  color: #fff;
+}
+
+/* KEREN と Ephemerae Deliciae をひと組に。
+   下の行の字間は main.js が上の行と同じ幅になるよう合わせる。 */
+.hero__lockup {
+  display: inline-block;
+  text-align: center;
+}
+
+.hero__mark {
+  font-family: var(--font-en);
+  font-size: clamp(34px, 8.2vw, 110px);
+  font-weight: 200;
+  letter-spacing: .52em;
+  text-indent: .52em;
+  line-height: 1.1;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow:
+    0 0 26px rgba(255, 255, 255, .44),
+    0 0 66px rgba(255, 255, 255, .26),
+    0 0 130px rgba(200, 222, 238, .22);
+}
+
+.hero__sub {
+  display: block;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  font-family: var(--font-en);
+  font-size: clamp(13px, 1.85vw, 23px);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: .30em;
+  text-indent: .30em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, .88);
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, .38),
+    0 0 52px rgba(255, 255, 255, .22);
+}
+
+/* ガラスの下の枠内表示は、ぼけて読めないので出さない。
+   保存先は .files-note にまとめてガラスの上に出す。 */
+.hero .ph__label,
+.gband .ph__label { display: none; }
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-en);
+  font-size: 9px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .62);
+}
+
+.hero__scroll i {
+  display: block;
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .42), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__scroll i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -46px;
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(180deg, transparent, #fff);
+  animation: fall 2.8s var(--ease) infinite;
+}
+
+@keyframes fall {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(92px); }
+}
+
+/* --- ガラスの帯 ------------------------------------------------------
+   ヒーローと同じ青灰のすりガラス。画面幅いっぱいで、上に白抜きの文字。
+   どのページのどこにでも置ける。
+   -------------------------------------------------------------------- */
+.gband {
+  position: relative;
+  overflow: hidden;
+  background: var(--mist-2);
+}
+
+.gband__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.gband__bg .ph {
+  --ratio: auto;
+  height: 100%;
+}
+
+.gband__body {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(96px, 15vw, 210px);
+  padding-inline: var(--gutter);
+  text-align: center;
+  color: #fff;
+}
+
+.gband__inner {
+  width: min(100%, 860px);
+  margin-inline: auto;
+}
+
+.gband__tag {
+  font-family: var(--font-en);
+  font-size: clamp(11px, 1.3vw, 15px);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  color: rgba(255, 255, 255, .74);
+  margin-bottom: clamp(26px, 3.6vw, 44px);
+  text-shadow: 0 0 22px rgba(255, 255, 255, .28);
+}
+
+.gband .t-label { color: rgba(255, 255, 255, .66); }
+.gband .quote,
+.gband .t-h2 { color: #fff; }
+.gband .t-body { color: rgba(255, 255, 255, .82); }
+
+.gband .rule {
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .6));
+}
+
+.gband .link { color: #fff; }
+.gband .link::before { background: rgba(255, 255, 255, .34); }
+.gband .link::after { background: #fff; }
+
+/* 写真が未設置のあいだだけ、ガラスの上に保存先を出す */
+.files-note {
+  margin-top: clamp(34px, 5vw, 60px);
+  padding-top: clamp(18px, 2.6vw, 26px);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .06em;
+  line-height: 2;
+  color: rgba(255, 255, 255, .62);
+  position: relative;
+}
+
+.files-note::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 26px;
+  height: 1px;
+  margin-left: -13px;
+  background: rgba(255, 255, 255, .4);
+}
+
+.files-note b {
+  font-weight: 400;
+  color: rgba(255, 255, 255, .85);
+}
+
+.files-note span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: .12em;
+  color: rgba(255, 255, 255, .42);
+}
+
+/* 下層ページのヘッダ */
+.phead {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(64px, 11vw, 148px));
+  padding-bottom: clamp(48px, 7vw, 92px);
+  text-align: center;
+}
+
+.phead__label { margin-bottom: 22px; }
+
+.phead__ttl {
+  font-family: var(--font-en);
+  font-size: clamp(28px, 5.2vw, 58px);
+  font-weight: 200;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  line-height: 1.3;
+}
+
+.phead__ja {
+  margin-top: 18px;
+  font-size: 12px;
+  letter-spacing: .4em;
+  text-indent: .4em;
+  color: var(--ink-3);
+}
+
+
+/* 9. section parts
+   ====================================================================== */
+.shead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  margin-bottom: clamp(40px, 6vw, 76px);
+}
+
+.shead--left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* --- 写真＋テキストの2カラム -----------------------------------------
+   写真は画面の端まで届かせ、余白はテキスト側だけに持たせる。
+   duo      … 写真が左、テキストが右
+   duo--rev … 写真が右、テキストが左
+   -------------------------------------------------------------------- */
+.duo {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 88px);
+}
+
+.duo__txt {
+  max-width: 480px;
+  padding-right: var(--gutter);
+  justify-self: start;
+}
+
+.duo--rev .duo__media { order: 2; }
+
+.duo--rev .duo__txt {
+  padding-right: 0;
+  padding-left: var(--gutter);
+  justify-self: start;   /* 反対側の余白は、ページ左端の基準線にそろえる */
+}
+
+@media (max-width: 860px) {
+  .duo {
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 6vw, 44px);
+  }
+
+  .duo--rev .duo__media { order: 0; }
+
+  .duo__txt,
+  .duo--rev .duo__txt {
+    max-width: none;
+    padding-inline: var(--gutter);
+    justify-self: stretch;
+  }
+}
+
+/* 引用 */
+.quote {
+  text-align: center;
+  font-size: clamp(16px, 2.3vw, 26px);
+  font-weight: 200;
+  letter-spacing: .19em;
+  line-height: 2.25;
+  color: var(--ink);
+}
+
+.chap__no {
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: .3em;
+  color: var(--ink-4);
+}
+
+/* --- 見出しを左、本文を右に置く段組み --------------------------------
+   長い日本語を中央揃えにすると行末がそろわないので、こちらを使う。
+   -------------------------------------------------------------------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(26px, 5vw, 96px);
+  align-items: start;
+}
+
+.split__h { padding-top: .35em; }
+
+.split__b { max-width: 620px; }
+
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; gap: 24px; }
+  .split__h { padding-top: 0; }
+  .split__b { max-width: none; }
+}
+
+/* 経歴 */
+.cv { border-top: 1px solid var(--line); }
+
+.cv > div {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.cv dt {
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--ink-3);
+  line-height: 2.2;
+}
+
+.cv dd {
+  font-size: 13.5px;
+  line-height: 2.2;
+  letter-spacing: .07em;
+  color: var(--ink-2);
+}
+
+@media (max-width: 560px) {
+  .cv > div { grid-template-columns: 74px 1fr; gap: 14px; }
+}
+
+
+/* 10. collection
+   --------------------------------------------------------------------
+   一段に一本。写真は画面幅いっぱい、名前はその下。
+   ====================================================================== */
+.rows { display: grid; gap: clamp(56px, 9vw, 132px); }
+
+.row { display: block; }
+
+.row__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.row__media .ph { transition: transform 1.6s var(--ease); }
+
+.row:hover .row__media .ph { transform: scale(1.02); }
+
+.row__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: rgba(228, 235, 239, .5);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  font-family: var(--font-en);
+  font-size: clamp(10px, 1.4vw, 14px);
+  letter-spacing: .42em;
+  text-indent: .42em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* 写真が未設置のときは、下のファイル名が読めるようにぼかしを外す */
+.ph.is-empty + .row__veil {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(228, 235, 239, .26);
+  align-items: flex-end;
+  padding-bottom: clamp(26px, 4vw, 46px);
+}
+
+.row__body {
+  padding-top: clamp(24px, 3vw, 38px);
+  text-align: center;
+}
+
+.row__name {
+  font-family: var(--font-en);
+  font-size: clamp(19px, 2.6vw, 30px);
+  font-weight: 200;
+  letter-spacing: .28em;
+  text-indent: .28em;
+}
+
+.row__meta {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: .2em;
+  color: var(--ink-3);
+}
+
+.row__more {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.row--soon { pointer-events: none; }
+
+
+/* 11. model page
+   ====================================================================== */
+.mhero { padding-top: var(--header-h); }
+
+.mhero__ttl {
+  padding-top: clamp(34px, 4.6vw, 64px);
+  padding-bottom: clamp(16px, 2vw, 26px);
+  text-align: center;
+}
+
+/* モデル名のすぐ下は詰める */
+.mhero + .sec--tight { padding-top: clamp(26px, 3.4vw, 46px); }
+
+.mhero__name {
+  font-family: var(--font-en);
+  font-size: clamp(26px, 4.6vw, 52px);
+  font-weight: 200;
+  letter-spacing: .28em;
+  text-indent: .28em;
+}
+
+.mhero__ref {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: .34em;
+  text-indent: .34em;
+  color: var(--ink-3);
+}
+
+.feat { display: grid; gap: clamp(56px, 9vw, 136px); }
+
+.feat__no {
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: .32em;
+  color: var(--ink-4);
+  margin-bottom: 18px;
+}
+
+/* 仕様表 */
+.spec { border-top: 1px solid var(--line); }
+
+.spec tr { border-bottom: 1px solid var(--line-soft); }
+
+.spec th,
+.spec td {
+  padding: 18px 4px;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: .08em;
+}
+
+.spec th {
+  width: 34%;
+  color: var(--ink-3);
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding-right: 20px;
+}
+
+.spec td { color: var(--ink); }
+
+.spec td em {
+  display: block;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--ink-3);
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .spec th, .spec td { display: block; width: 100%; }
+  .spec th { padding-bottom: 4px; }
+  .spec td { padding-top: 0; padding-bottom: 20px; }
+}
+
+.spec__group { margin-top: clamp(40px, 6vw, 68px); }
+.spec__group:first-child { margin-top: 0; }
+
+.spec__gttl {
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 14px;
+}
+
+/* ギャラリー — 画面幅いっぱい、2列 */
+.gal {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+}
+
+@media (max-width: 640px) {
+  .gal { grid-template-columns: 1fr; }
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+
+
+/* 12. contact / faq
+   ====================================================================== */
+.form { display: grid; gap: clamp(26px, 3.6vw, 42px); }
+
+.field { display: grid; gap: 10px; }
+
+.field__lbl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.field__lbl em {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: .18em;
+  color: var(--blue);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 2px;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: .06em;
+  line-height: 1.9;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  transition: border-color .5s var(--ease);
+}
+
+.field textarea {
+  min-height: 168px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--ink-2);
+}
+
+.field input::placeholder,
+.field textarea::placeholder { color: var(--ink-4); }
+
+.field--sel { position: relative; }
+
+.field--sel::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 20px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--ink-3);
+  border-bottom: 1px solid var(--ink-3);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.field select { cursor: pointer; }
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--ink-2);
+}
+
+.check input { position: absolute; opacity: 0; }
+
+.check i {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin-top: 5px;
+  border: 1px solid var(--ink-4);
+  position: relative;
+  transition: border-color .4s var(--ease);
+}
+
+.check i::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  transform: rotate(42deg) scale(0);
+  transition: transform .35s var(--ease);
+}
+
+.check input:checked + i { border-color: var(--ink-2); }
+.check input:checked + i::after { transform: rotate(42deg) scale(1); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 260px;
+  padding: 19px 34px;
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: color .5s var(--ease), border-color .5s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform .6s var(--ease);
+}
+
+.btn span { position: relative; z-index: 1; }
+
+.btn:hover {
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.btn:hover::before { transform: translateY(0); }
+
+/* FAQ */
+.faq { border-top: 1px solid var(--line); }
+
+.faq__item { border-bottom: 1px solid var(--line-soft); }
+
+.faq__q {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: .1em;
+  line-height: 1.9;
+  color: var(--ink);
+  transition: color .4s var(--ease);
+}
+
+.faq__q:hover { color: var(--ink-2); }
+
+.faq__q i {
+  flex: 0 0 auto;
+  position: relative;
+  width: 12px;
+  height: 12px;
+  margin-top: 9px;
+}
+
+.faq__q i::before,
+.faq__q i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5.5px;
+  width: 12px;
+  height: 1px;
+  background: var(--ink-2);
+  transition: transform .5s var(--ease);
+}
+
+.faq__q i::after { transform: rotate(90deg); }
+.faq__q[aria-expanded="true"] i::after { transform: rotate(0); }
+
+.faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .6s var(--ease);
+}
+
+.faq__q[aria-expanded="true"] + .faq__a { grid-template-rows: 1fr; }
+
+.faq__a > div { overflow: hidden; }
+
+.faq__a p {
+  padding: 0 0 26px;
+  font-size: 13.5px;
+  line-height: 2.2;
+  color: var(--ink-2);
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.info dt {
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 10px;
+}
+
+.info dd {
+  font-size: 13.5px;
+  line-height: 2;
+  letter-spacing: .08em;
+}
+
+
+/* 13. footer
+   ====================================================================== */
+.ftr {
+  position: relative;
+  padding-top: clamp(64px, 9vw, 118px);
+  padding-bottom: 40px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.ftr__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: clamp(36px, 6vw, 80px);
+  padding-bottom: clamp(48px, 7vw, 84px);
+}
+
+.ftr__brand {
+  font-family: var(--font-en);
+  font-size: 17px;
+  font-weight: 200;
+  letter-spacing: .5em;
+  text-indent: .5em;
+}
+
+.ftr__tag {
+  margin-top: 14px;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: .22em;
+  color: var(--ink-3);
+}
+
+.ftr__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.ftr__nav a {
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  transition: color .4s var(--ease);
+}
+
+.ftr__nav a:hover { color: var(--ink); }
+
+.ftr__btm {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--ink-3);
+}
+
+
+/* 14. reveal
+   ====================================================================== */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 1.4s var(--ease),
+    transform 1.4s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+
+.rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .hero__track { animation: none; }
+  .hero__scroll i::after { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+html { scroll-behavior: smooth; }
+
+.skip { position: absolute; left: -9999px; }
+
+.skip:focus {
+  left: var(--gutter);
+  top: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 12px;
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact｜KEREN</title>
+<meta name="description" content="KERENへのお問い合わせと、よくあるご質問。">
+<meta property="og:title" content="Contact｜KEREN">
+<meta property="og:description" content="KERENへのお問い合わせと、よくあるご質問。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/og/og-image.jpg">
+<link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;1,300&family=Noto+Sans+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
+</head>
+
+<body data-lang="ja">
+<div class="atmos" aria-hidden="true"></div>
+<a class="skip" href="#main">本文へ</a>
+
+<!-- ============================================================ header -->
+<header class="hdr">
+  <div class="hdr__inner">
+    <a class="hdr__brand" href="index.html"><b>KEREN</b><i>Ephemerae Deliciae</i></a>
+
+    <nav class="hdr__nav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About&nbsp;Us</a></li>
+        <li><a href="collection.html">Collection</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li>
+          <span class="lang lang--menu">
+            <button type="button" data-lang="ja">JA</button><i></i><button type="button" data-lang="en">EN</button>
+          </span>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="hdr__side">
+      <span class="lang">
+        <button type="button" data-lang="ja">JA</button><i></i><button type="button" data-lang="en">EN</button>
+      </span>
+      <button class="burger" type="button" aria-label="メニュー" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================================================== ページヘッダ -->
+  <section class="phead">
+    <div class="wrap">
+      <p class="phead__label t-label rv">Ephemerae Deliciae</p>
+      <h1 class="phead__ttl rv" style="--d:.08s;">Contact</h1>
+      <p class="phead__ja rv" style="--d:.16s;" data-en="Get in touch">お問い合わせ</p>
+    </div>
+  </section>
+
+
+  <!-- ==================================================== 問い合わせ -->
+  <section class="sec--tight">
+    <div class="wrap wrap--mid">
+
+      <p class="t-body t-center rv" style="margin-bottom:clamp(40px,6vw,68px);"
+         data-en="Please use the form below. We read everything and reply in order, usually within a few days.">
+        下のフォームからご連絡ください。いただいたものはすべて読んでいます。数日のうちに、順番にお返事します。
+      </p>
+
+      <!-- ============================================================
+           送信先の設定
+           Formspree でフォームを作り、発行された ID を action に入れる。
+             例) action="https://formspree.io/f/abcdwxyz"
+           それまでは送信ボタンを押しても送信されない。
+           ============================================================ -->
+      <form class="form rv" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+        <div class="field">
+          <label class="field__lbl" for="f-name">
+            Name <em data-en="required">必須</em>
+          </label>
+          <input id="f-name" name="name" type="text" required
+                 placeholder="山田 太郎" data-en-ph="Your name">
+        </div>
+
+        <div class="field">
+          <label class="field__lbl" for="f-email">
+            Email <em data-en="required">必須</em>
+          </label>
+          <input id="f-email" name="email" type="email" required
+                 placeholder="you@example.com" data-en-ph="you@example.com">
+        </div>
+
+        <div class="field">
+          <label class="field__lbl" for="f-country">
+            Country / Region
+          </label>
+          <input id="f-country" name="country" type="text"
+                 placeholder="日本" data-en-ph="Japan">
+        </div>
+
+        <div class="field field--sel">
+          <label class="field__lbl" for="f-subject">
+            Subject <em data-en="required">必須</em>
+          </label>
+          <select id="f-subject" name="subject" required>
+            <option value="" data-en="Please choose">選択してください</option>
+            <option value="product" data-en="About the watches">時計について</option>
+            <option value="purchase" data-en="Purchase and availability">ご購入・在庫について</option>
+            <option value="service" data-en="Repair and overhaul">修理・オーバーホール</option>
+            <option value="press" data-en="Press and collaboration">取材・協業のご相談</option>
+            <option value="other" data-en="Other">その他</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__lbl" for="f-message">
+            Message <em data-en="required">必須</em>
+          </label>
+          <textarea id="f-message" name="message" required
+                    placeholder="ご用件をご記入ください。" data-en-ph="How can we help?"></textarea>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="consent" required>
+          <i></i>
+          <span data-en="I agree that the information I have entered will be used only to reply to this enquiry.">
+            ご入力いただいた内容を、お返事のためだけに使うことに同意します。
+          </span>
+        </label>
+
+        <div>
+          <button class="btn" type="submit"><span data-en="Send">送信する</span></button>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- ==================================================== 連絡先 -->
+  <section class="sec--tight">
+    <div class="wrap wrap--mid">
+      <div class="rule--h rv"></div>
+
+      <dl class="info rv" style="margin-top:clamp(36px,5vw,56px);">
+        <div>
+          <dt>Studio</dt>
+          <dd data-en="12 Saiin Taira-cho, Ukyo-ku, Kyoto, Japan">
+            京都府京都市右京区西院平町12
+          </dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><!-- 差し替え：公開するメールアドレス -->—</dd>
+        </div>
+        <div>
+          <dt>Instagram</dt>
+          <dd><!-- 差し替え：<a href="https://www.instagram.com/○○○/">@○○○</a> -->—</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+
+  <!-- ==================================================== 京都の帯 -->
+  <section class="gband" style="margin-top:clamp(56px,8vw,104px);">
+    <div class="gband__bg" aria-hidden="true">
+      <figure class="ph">
+        <img src="images/contact/contact-band.jpg" alt="">
+        <figcaption class="ph__label"><b>images/contact/</b>contact-band.jpg</figcaption>
+      </figure>
+    </div>
+    <div class="gband__glass" aria-hidden="true"></div>
+
+    <div class="gband__body">
+      <div class="gband__inner">
+        <p class="t-label rv" data-en="Studio">工房</p>
+        <p class="quote rv" style="--d:.08s; margin-top:26px;"
+           data-en="Kyoto">京都</p>
+
+        <div class="files-note" data-files hidden>
+          <p><b>images/contact/</b>contact-band.jpg</p>
+          <span>横長 2800 × 1400 前後 ／ ぼかして敷きます</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================== FAQ -->
+  <section class="sec">
+    <div class="wrap wrap--mid">
+      <div class="shead rv">
+        <p class="t-label" data-en="FAQ">よくあるご質問</p>
+        <h2 class="t-h2" data-en="Questions we are often asked">よく聞かれること</h2>
+      </div>
+
+      <div class="faq rv">
+
+        <!-- 01 -->
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span data-en="How can I buy one?">購入したいのですが、どうすればいいですか。</span><i></i>
+          </button>
+          <div class="faq__a"><div>
+            <p data-en="For now, all enquiries go through the form on this page. Once you write to us, we reply by email with availability, delivery time and how payment works.">
+              いまのところ、このページのフォームからのご相談のみ受け付けています。ご連絡をいただいたあと、在庫とお渡しの時期、お支払いの方法をメールでご案内します。
+            </p>
+          </div></div>
+        </div>
+
+        <!-- 02 -->
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span data-en="Can I see one in person?">実物を見ることはできますか。</span><i></i>
+          </button>
+          <div class="faq__a"><div>
+            <p data-en="[ Replace this answer. Whether there are occasions to see or try the watch, and how to arrange one. ]">
+              ［この回答を差し替えてください。展示や試着の機会があるかどうか、ある場合はその案内を。］
+            </p>
+          </div></div>
+        </div>
+
+        <!-- 03 -->
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span data-en="How long does delivery take?">納期はどのくらいですか。</span><i></i>
+          </button>
+          <div class="faq__a"><div>
+            <p data-en="Each watch is assembled by hand, one at a time, so it takes a while. As a rough guide, [ x months ]. It changes with the season, so we will tell you the current figure when you write to us.">
+              一本ずつ手で組み立てているため、お時間をいただきます。目安は［○ヶ月］です。時期によって変わりますので、お問い合わせの際に、そのときの目安をお伝えします。
+            </p>
+          </div></div>
+        </div>
+
+        <!-- 04 -->
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span data-en="Do you ship outside Japan?">海外への発送はできますか。</span><i></i>
+          </button>
+          <div class="faq__a"><div>
+            <p data-en="[ Replace this answer. Whether you ship abroad, and who covers customs duty and import tax. ]">
+              ［この回答を差し替えてください。海外発送の可否と、関税・輸入税をどちらが負担するかを。］
+            </p>
+          </div></div>
+        </div>
+
+        <!-- 05 -->
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span data-en="Can you repair and service the watch?">修理やオーバーホールはお願いできますか。</span><i></i>
+          </button>
+          <div class="faq__a"><div>
+            <p data-en="Yes. The movement is developed and built in-house, so repair and overhaul are handled entirely by us. Please write to us through the form.">
+              はい。ムーブメントを自社で開発・製作しているので、修理もオーバーホールもすべて自社で行います。フォームからご連絡ください。
+            </p>
+          </div></div>
+        </div>
+
+        <!-- 06 -->
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span data-en="Can the bracelet be sized?">ブレスレットのサイズ調整はできますか。</span><i></i>
+          </button>
+          <div class="faq__a"><div>
+            <p data-en="Camellia has a 42.5 mm case and a titanium bracelet. [ Replace: whether the length can be adjusted at home, or whether we do it before delivery. ]">
+              Camelliaはケース径42.5mm、チタンブレスレットです。［差し替え：長さの調整をご自身でできるのか、お渡し前にこちらで承るのかを。］
+            </p>
+          </div></div>
+        </div>
+
+        <!-- 07 -->
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span data-en="Is there a warranty?">保証はありますか。</span><i></i>
+          </button>
+          <div class="faq__a"><div>
+            <p data-en="[ Replace this answer. The length of the warranty and what it covers. ]">
+              ［この回答を差し替えてください。保証の期間と、どこまでが対象かを。］
+            </p>
+          </div></div>
+        </div>
+
+        <!-- 08 -->
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span data-en="Why is the movement made of titanium, duralumin and steel?">ムーブメントにチタンやジュラルミンを使っているのはなぜですか。</span><i></i>
+          </button>
+          <div class="faq__a"><div>
+            <p data-en="[ Replace this answer. Why those materials were chosen, in a couple of plain sentences. ]">
+              ［この回答を差し替えてください。なぜその素材を選んだのかを、2文くらいで。］
+            </p>
+          </div></div>
+        </div>
+
+        <!-- 09 -->
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span data-en="Do you take press enquiries and collaborations?">取材や協業の相談はできますか。</span><i></i>
+          </button>
+          <div class="faq__a"><div>
+            <p data-en="Yes. Please choose Press and collaboration in the subject field and tell us what you have in mind.">
+              はい。フォームの件名で「取材・協業のご相談」を選んで、内容をお書きください。
+            </p>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ============================================================ footer -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <p class="ftr__brand">KEREN</p>
+        <p class="ftr__tag">Ephemerae Deliciae</p>
+      </div>
+
+      <nav class="ftr__nav" aria-label="フッターメニュー">
+        <a href="index.html">Home</a>
+        <a href="about.html">About&nbsp;Us</a>
+        <a href="collection.html">Collection</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+
+    <div class="ftr__btm">
+      <p>&copy; KEREN</p>
+      <p data-en="Kyoto, Japan">京都</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=12"></script>
+</body>
+</html>
